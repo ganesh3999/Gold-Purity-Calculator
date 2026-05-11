@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Purity Calculator</title>
+  <link rel="stylesheet" href="style.css" >
+</head>
+<body>
+
+<header>
+  <span class="icon">⚖</span>
+  <h1>Chinthoju Narayana & Sons Gold Purity Calculator</h1>
+  <p>Calculate pure 24K gold weight from any purity percentage</p>
+</header>
+
+<div class="container">
+
+  <!-- Input card -->
+  <div class="card">
+    <p class="card-title">Gold item details</p>
+
+    <div class="field">
+      <label for="gross">Gross weight (g)</label>
+      <input type="number" id="gross" class="wide" placeholder="e.g. 10.500" min="0" step="0.001" oninput="calc()" />
+      <span class="hint">total item weight</span>
+    </div>
+
+    <div class="field">
+      <label for="stone">Stone / alloy weight (g)</label>
+      <input type="number" id="stone" class="wide" placeholder="e.g. 0.500" min="0" step="0.001" oninput="calc()" />
+      <span class="hint">optional deduction</span>
+    </div>
+
+    <div class="field">
+      <label for="purity">Purity (%)</label>
+      <input type="number" id="purity" class="wide" placeholder="e.g. 91.6" min="0" max="100" step="0.001" oninput="calc()" />
+      <span class="hint">e.g. 99.9 / 91.6 / 75.0</span>
+    </div>
+
+    <div class="quick-fill">
+      <span>Quick fill:</span>
+      <button onclick="setPurity(99.9)">24K — 99.9%</button>
+      <button onclick="setPurity(91.6)">22K — 91.6%</button>
+      <button onclick="setPurity(75.0)">18K — 75.0%</button>
+      <button onclick="setPurity(58.3)">14K — 58.3%</button>
+      <button onclick="setPurity(37.5)">9K — 37.5%</button>
+    </div>
+  </div>
+
+  <!-- Results card -->
+  <div class="card">
+    <p class="card-title">Results</p>
+
+    <div class="metrics">
+      <div class="metric">
+        <p class="metric-label">Net gold weight</p>
+        <p class="metric-value" id="r_net">—</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Purity</p>
+        <p class="metric-value" id="r_purity">—</p>
+      </div>
+      <div class="metric highlight">
+        <p class="metric-label">Pure 24K gold weight</p>
+        <p class="metric-value" id="r_pure">—</p>
+      </div>
+    </div>
+
+    <div class="formula" id="formula_box">
+      <div id="formula_text"></div>
+    </div>
+  </div>
+
+  <!-- Optional pricing card -->
+  <div class="card">
+    <p class="card-title">Optional — gold value</p>
+
+    <div class="field">
+      <label for="rate">24K rate (per gram)</label>
+      <input type="number" id="rate" class="wide" placeholder="e.g. 7500" min="0" step="1" oninput="calc()" />
+      <select id="cur" class="narrow" onchange="calc()">
+        <option value="₹">₹ INR</option>
+        <option value="$">$ USD</option>
+        <option value="AED">AED</option>
+        <option value="€">€ EUR</option>
+      </select>
+    </div>
+
+    <div class="value-row" id="val_row">
+      <label>Gold value</label>
+      <span id="r_value">—</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>Pure 24K gold weight = Net weight × (Purity% ÷ 100)</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
